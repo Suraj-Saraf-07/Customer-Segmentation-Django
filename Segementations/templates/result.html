@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ algorithm_name }} results</h1>
+<div class="metric"><span>Silhouette score</span><strong>{{ score }}</strong><span>{{ n_clusters }} clusters</span></div>
+<section class="panel">
+    <h2>Customer clusters</h2>
+    <img class="chart" src="data:image/png;base64,{{ plot }}" alt="Customer cluster scatter plot">
+</section>
+<h2>Cluster summary</h2>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Cluster</th><th>Customers</th><th>Average income</th><th>Average spending</th><th>Description</th></tr></thead>
+<tbody>{% for group in groups %}
+<tr><td>{{ group.cluster }}</td><td>{{ group.count }}</td><td>{{ group.avg_income }}</td><td>{{ group.avg_spending }}</td><td>{{ group.description }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+{% for group in groups %}
+<section class="panel">
+    <h3>Cluster {{ group.cluster }} — {{ group.description }}</h3>
+    <p>{{ group.count }} customers</p>
+    <div class="table-wrap">
+    <table class="data-table">
+    <thead><tr><th>Customer ID</th><th>Age</th><th>Annual Income</th><th>Spending Score</th></tr></thead>
+    <tbody>{% for customer in group.customers %}
+    <tr><td>{{ customer.customer_id }}</td><td>{{ customer.age }}</td><td>{{ customer.annual_income }}</td><td>{{ customer.spending_score }}</td></tr>
+    {% endfor %}</tbody>
+    </table></div>
+</section>
+{% endfor %}
+<a class="button" href="{% url 'cluster' %}">Try another algorithm</a>
+{% endblock %}

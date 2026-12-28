@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">AI MINI PROJECT</p>
+    <h1>Understand your customers better.</h1>
+    <p>Group shopping mall customers by annual income and spending behaviour using K-Means and Hierarchical clustering.</p>
+    <a class="button" href="{% url 'cluster' %}">Start clustering</a>
+</section>
+<section class="cards">
+    <article><h2>K-Means</h2><p>Partitions customers into a chosen number of groups.</p></article>
+    <article><h2>Hierarchical</h2><p>Builds nested customer groups using Ward linkage.</p></article>
+    <article><h2>Evaluation</h2><p>Uses silhouette scores to compare cluster quality.</p></article>
+</section>
+{% endblock %}

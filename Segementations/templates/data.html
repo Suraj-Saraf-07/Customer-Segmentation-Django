@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Customer dataset</h1>
+<p>Total customer records: <strong>{{ total }}</strong></p>
+<h2>First 10 rows</h2>
+<div class="table-wrap">{{ table|safe }}</div>
+<h2>Basic statistics</h2>
+<div class="table-wrap">{{ stats|safe }}</div>
+<p class="muted">The model uses Annual Income and Spending Score as its clustering features.</p>
+{% endblock %}

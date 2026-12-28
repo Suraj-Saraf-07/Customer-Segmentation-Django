@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Algorithm comparison</h1>
+<p>Both algorithms below use 5 clusters and the same scaled features.</p>
+<div class="compare-grid">
+<section class="panel">
+    <h2>K-Means</h2>
+    <img class="chart" src="data:image/png;base64,{{ kmeans.plot }}" alt="K-Means scatter plot">
+    <p>Silhouette score: <strong>{{ kmeans.score }}</strong></p>
+</section>
+<section class="panel">
+    <h2>Hierarchical</h2>
+    <img class="chart" src="data:image/png;base64,{{ hierarchical.plot }}" alt="Hierarchical scatter plot">
+    <p>Silhouette score: <strong>{{ hierarchical.score }}</strong></p>
+</section>
+</div>
+<section class="panel">
+    <h2>Which performs better?</h2>
+    <p><strong>{{ better }}</strong> has the higher silhouette score for this dataset and this 5-cluster setting.</p>
+    <p>A score closer to 1 generally indicates better-separated clusters. This is a comparison, not proof that one method is always better.</p>
+</section>
+<section class="panel">
+    <h2>Elbow method (K-Means)</h2>
+    <img class="chart" src="data:image/png;base64,{{ elbow }}" alt="Elbow graph">
+</section>
+<section class="panel">
+    <h2>Hierarchical dendrogram</h2>
+    <img class="chart" src="data:image/png;base64,{{ dendrogram }}" alt="Dendrogram">
+</section>
+{% endblock %}
